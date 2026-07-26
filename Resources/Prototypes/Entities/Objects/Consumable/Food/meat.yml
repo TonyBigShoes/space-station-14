@@ -41,13 +41,11 @@
   # let air cook and freeze meat for cooking and preservation
   - type: AtmosExposed
   - type: Temperature
-    currentTemperature: 290
+    thermalConductivity: 1
+    heatCapacity: 750
   - type: TemperatureDamage
   # required for cooking to work
   - type: InternalTemperature
-    thickness: 0.19 #SS220-grill-update-2 (0.02 -> 0.19)
-    conductivity: 0.43 #SS220-grill-update-2
-    area: 0.02 # arbitrary number that sounds right for a slab of meat
   - type: Material
   - type: PhysicalComposition
     materialComposition:
@@ -93,9 +91,7 @@
   - type: SliceableFood
     count: 3
     slice: FoodMeatCutlet
-    #SS220-grill-update-2 begin
-#  - type: InternalTemperature
-#    conductivity: 0.43
+  #SS220-grill-update-2 begin
 #  - type: Construction
 #    graph: MeatSteak
 #    node: start
@@ -213,10 +209,6 @@
           Quantity: 2
         - ReagentId: Fat
           Quantity: 9
-  - type: InternalTemperature
-    conductivity: 0.44
-    thickness: 0.004 # bacon is thin so faster to cook than a steak
-    area: 0.0075 # ~5x15cm
     #SS220-grillables-update begin
 #  - type: Construction
 #    graph: Bacon
@@ -328,8 +320,6 @@
   - type: SliceableFood
     count: 3
     slice: FoodMeatChickenCutlet
-  - type: InternalTemperature
-    conductivity: 0.41
     #SS220-grillables-update begin
 #  - type: Construction
 #    graph: ChickenSteak
@@ -444,11 +434,6 @@
     timeToCook: 30
     cookingResult: FoodMeatCrabCooked
     #SS220-grillables-update end
-    #SS220-grill-update-2 begin
-  - type: InternalTemperature
-    conductivity: 0.58
-    area: 0.01
-    #SS220-grill-update-2 end
 
 - type: entity
   parent: FoodMeatRawBase
@@ -467,9 +452,6 @@
           Quantity: 5
         - ReagentId: Fat
           Quantity: 3
-  - type: InternalTemperature
-    thickness: 0.27 # very big, do cook it in lava. SS220-grill-update-2
-    conductivity: 0.4 #SS220-grill-update-2
     #SS220-grillables-update begin
 #  - type: Construction
 #    graph: GoliathSteak
@@ -533,10 +515,6 @@
       - state: dragon-inhand-left
       right:
       - state: dragon-inhand-right
-  #SS220-grill-update-2 begin
-  - type: InternalTemperature
-    conductivity: 0.41
-  #SS220-grill-update-2 end
 
 - type: entity
   parent: FoodMeatRawBase
@@ -672,8 +650,6 @@
     storedOffset: 0,2
     heldPrefix: spider
   #SS220-grill-update-2 begin
-  - type: InternalTemperature
-    conductivity: 0.42
   - type: Grillable
     timeToCook: 30
     cookingResult: FoodMeatSpiderSteak
@@ -773,8 +749,6 @@
   - type: Grillable
     timeToCook: 30
     cookingResult: FoodMeatSnakeSteak
-  - type: InternalTemperature
-    conductivity: 0.42
   #SS220-grill-update-2 end
 
 - type: entity
@@ -982,8 +956,6 @@
     - Meat
   - type: Sprite
     state: raw_patty
-  - type: InternalTemperature
-    conductivity: 0.43
   - type: Construction
     graph: MeatMeatballRolled #SS220-meatball-roll-fix
     node: meat patty #SS220-meatball-roll-fix
@@ -1077,9 +1049,6 @@
     count: 10
     sliceTime: 5
     slice: FoodMeat #That's... So much meat
-  - type: InternalTemperature
-    conductivity: 0.4 #SS220-grill-update-2
-    thickness: 0.25 #SS220-grill-update-2
     #SS220-grillables-update begin
 #  - type: Construction
 #    graph: AnomalyMeatSteak

@@ -2,7 +2,7 @@
 
 #Экзокостюм утилизаторов
 - type: entity
-  parent: ClothingOuterStorageToggleableBase
+  parent: ClothingOuterJacketToggleableBase
   id: ClothingOuterExosuitSalvage
   name: salvage exosuit
   description: A specialized hooded suit that barely restricts movement while providing decent protection.

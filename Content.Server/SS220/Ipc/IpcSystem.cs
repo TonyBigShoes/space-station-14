@@ -67,7 +67,7 @@ public sealed partial class IpcSystem : SharedIpcSystem
         SubscribeLocalEvent<IpcComponent, DamageChangedEvent>(OnDamageChanged);
         SubscribeLocalEvent<IpcComponent, BatteryStateChangedEvent>(OnBatteryStateChanged);
         SubscribeLocalEvent<IpcComponent, RefreshChargeRateEvent>(OnRefreshChargeRate);
-        SubscribeLocalEvent<IpcComponent, OnTemperatureChangeEvent>(OnTemperatureChange);
+        SubscribeLocalEvent<IpcComponent, TemperatureChangedEvent>(OnTemperatureChange);
         SubscribeLocalEvent<IpcComponent, SuicideEvent>(IpcSuicide, before: [typeof(SuicideSystem)]);
         SubscribeLocalEvent<IpcComponent, RadioSendAttemptEvent>(OnRadioSendAttempt);
         SubscribeLocalEvent<IpcComponent, RadioReceiveAttemptEvent>(OnRadioReceiveAttempt);
@@ -138,7 +138,7 @@ public sealed partial class IpcSystem : SharedIpcSystem
     }
 
     /// <summary>
-    /// Enable/disable the drain ability. 
+    /// Enable/disable the drain ability.
     /// </summary>
     private void OnToggleDrainAction(Entity<IpcComponent> ent, ref ToggleDrainActionEvent args)
     {
@@ -263,10 +263,10 @@ public sealed partial class IpcSystem : SharedIpcSystem
     }
 
     /// <summary>
-    /// IPC are sensitive to temperature changes. 
+    /// IPC are sensitive to temperature changes.
     /// Going into space without a hardsuit? The battery drains faster.
     /// </summary>
-    private void OnTemperatureChange(Entity<IpcComponent> ent, ref OnTemperatureChangeEvent args)
+    private void OnTemperatureChange(Entity<IpcComponent> ent, ref TemperatureChangedEvent args)
     {
         if (!TryComp<PowerCellDrawComponent>(ent, out var draw))
             return;
@@ -293,7 +293,7 @@ public sealed partial class IpcSystem : SharedIpcSystem
 
         if (!TryComp<DamageableComponent>(ent, out var damageable))
             return;
-            
+
         args.DamageType = "Shock";
         _suicide.ApplyLethalDamage((ent.Owner, damageable), args.DamageType);
 
@@ -305,7 +305,7 @@ public sealed partial class IpcSystem : SharedIpcSystem
 
         args.Handled = true;
     }
-        
+
     /// <summary>
     /// IPC radio stops working when the battery is low.
     /// </summary>

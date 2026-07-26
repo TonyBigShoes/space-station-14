@@ -51,7 +51,7 @@ public sealed class RottingSystem : SharedRottingSystem
         float tempToCheck = Atmospherics.T20C;
         if (TryComp<TemperatureComponent>(uid, out var tempComp))
         {
-            tempToCheck = tempComp.CurrentTemperature;
+            tempToCheck = tempComp.Temperature;
             if (TryComp<InternalTemperatureComponent>(uid, out var internalTemp))
             {
                     tempToCheck = MathF.Min(tempToCheck, internalTemp.Temperature);
